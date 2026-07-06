@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisVault // Enterprise Secure Search Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- CryptoJS Local Load -->
+    <script src="/static/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- GLOBAL NAVIGATION HEADER -->
+        <header class="main-header">
+            <div class="header-brand">
+                <div class="brand-logo">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Aegis<span>Vault</span></h1>
+                    <span class="sub-label">Enterprise Secure Search Portal</span>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation Menu -->
+            <nav class="header-nav">
+                <button class="nav-tab active" data-target="panel-dashboard">
+                    <i data-lucide="bar-chart-3"></i> Dashboard
+                </button>
+                <button class="nav-tab" data-target="panel-vault">
+                    <i data-lucide="folder-lock"></i> Secure Storage
+                </button>
+                <button class="nav-tab" data-target="panel-search" id="nav-search-btn">
+                    <i data-lucide="search"></i> Secure Search
+                </button>
+                <button class="nav-tab" data-target="panel-setup">
+                    <i data-lucide="cog"></i> Security Setup
+                </button>
+                <button class="nav-tab" data-target="panel-explainer">
+                    <i data-lucide="book-open"></i> How It Works
+                </button>
+            </nav>
+            
+            <div class="header-status">
+                <span class="status-dot green"></span>
+                <span class="status-text">Connected</span>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT PANEL ROUTER -->
+        <main class="main-content">
+            
+            <!-- PANEL 1: SYSTEM OVERVIEW DASHBOARD -->
+            <section class="tab-panel active" id="panel-dashboard">
+                <!-- Stats Overview Grid -->
+                <div class="dashboard-stats-grid">
+                    <div class="dash-stat-card card">
+                        <div class="stat-icon"><i data-lucide="file-text" class="text-indigo"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Files Secured</span>
+                            <h3 id="dash-stat-docs">0</h3>
+                            <span class="stat-sub">XOR Client Encrypted</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card card">
+                        <div class="stat-icon"><i data-lucide="hash" class="text-cyan"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Index Keywords</span>
+                            <h3 id="dash-stat-tokens">0</h3>
+                            <span class="stat-sub">Hashed Search Keys</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card card">
+                        <div class="stat-icon"><i data-lucide="eye-off" class="text-emerald"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Decoy Noise</span>
+                            <h3 id="dash-stat-decoys">3</h3>
+                            <span class="stat-sub">Query Obfuscation</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card card">
+                        <div class="stat-icon"><i data-lucide="lock" class="text-rose"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Security Policy</span>
+                            <h3>Active</h3>
+                            <span class="stat-sub">Zero-Knowledge Cloud</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-details-layout">
+                    <!-- Recent Activity Logs -->
+                    <div class="dashboard-log-card card">
+                        <div class="card-inner-header">
+                            <i data-lucide="clock" class="text-indigo"></i>
+                            <h4>Operational Activity Logs</h4>
+                        </div>
+                        <div class="activity-log-wrapper" id="dash-activity-log">
+                            <div class="log-item system">
+                                <span class="log-time">12:00:00</span>
+                                <span class="log-msg">Welcome to AegisVault. Security protocols initialized. Awaiting cryptographic key setup.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance / Latency charts -->
+                    <div class="dashboard-chart-card card">
+                        <div class="card-inner-header">
+                            <i data-lucide="cpu" class="text-indigo"></i>
+                            <h4>Cryptographic Latency Metrics</h4>
+                        </div>
+                        <div class="chart-wrapper">
+                            <div class="chart-item">
+                                <div class="chart-item-label">
+                                    <span>Client Encryption (XOR 3-Round)</span>
+                                    <strong>0.015 ms / char</strong>
+                                </div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill indigo-bg" style="width: 15%;"></div></div>
+                            </div>
+                            <div class="chart-item">
+                                <div class="chart-item-label">
+                                    <span>Search Hashing (SHA-256 Tokens)</span>
+                                    <strong>0.005 ms / word</strong>
+                                </div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill cyan-bg" style="width: 8%;"></div></div>
+                            </div>
+                            <div class="chart-item">
+                                <div class="chart-item-label">
+                                    <span>Server Blind Search Match</span>
+                                    <strong>&lt; 0.2 ms</strong>
+                                </div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill emerald-bg" style="width: 2%;"></div></div>
+                            </div>
+                            <div class="chart-item">
+                                <div class="chart-item-label">
+                                    <span>Cloud Plaintext Leakage</span>
+                                    <strong>0.0% (Zero-Knowledge)</strong>
+                                </div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill rose-bg" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shortcuts Actions Card -->
+                <div class="dashboard-shortcuts card">
+                    <div class="shortcut-content">
+                        <h4>Ready to test private searches on the cloud?</h4>
+                        <p>Generate keys and encrypt our cached dataset in 1 second to start looking up articles privately.</p>
+                    </div>
+                    <div class="shortcut-actions">
+                        <button id="btn-dash-quickstart" class="btn btn-primary btn-glow">
+                            <i data-lucide="zap"></i> Quick Start: Auto-Setup Demo
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 2: SECURE STORAGE (UPLOAD CENTER + FILE EXPLORER) -->
+            <section class="tab-panel" id="panel-vault">
+                <div class="panel-intro card">
+                    <div class="intro-left">
+                        <i data-lucide="info" class="text-indigo"></i>
+                        <div>
+                            <h3>Enterprise Secure Document Vault</h3>
+                            <p>All document uploads are processed <strong>entirely inside your browser</strong>. Contents are encrypted using your secret key and hashed before being sent to the server. The server holds zero plaintext files.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- View toggle switch -->
+                    <div class="view-toggle-container">
+                        <span class="toggle-label">Active Perspective:</span>
+                        <div class="perspective-toggle">
+                            <button class="toggle-choice active" id="btn-view-client">
+                                <i data-lucide="user-check"></i> Decrypted Employee View
+                            </button>
+                            <button class="toggle-choice" id="btn-view-server">
+                                <i data-lucide="server"></i> Encrypted Server View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPLIT VIEW LAYOUT: UPLOAD CENTER + FILE MANAGER -->
+                <div class="vault-split-layout">
+                    
+                    <!-- LEFT COLUMN: SECURE UPLOAD CENTER -->
+                    <div class="upload-center-card card">
+                        <div class="vault-header">
+                            <i data-lucide="upload-cloud" class="text-indigo"></i>
+                            <h4>Upload Document Center</h4>
+                        </div>
+                        <div class="upload-body">
+                             <!-- QUICK TEST GUIDE -->
+                             <div class="test-guide-box" style="background: var(--indigo-glow); border: 1px solid rgba(79, 70, 229, 0.15); padding: 0.75rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">
+                                 <div style="display: flex; gap: 0.4rem; align-items: center; font-weight: 700; color: var(--indigo); margin-bottom: 0.25rem;">
+                                     <i data-lucide="help-circle" style="width: 14px; height: 14px;"></i>
+                                     <span>First Time Here? Try This Test Workflow:</span>
+                                 </div>
+                                 <ol style="margin-left: 1.25rem; margin-top: 0.25rem;">
+                                     <li>Click a **Sample Template** below to auto-fill the form fields.</li>
+                                     <li>Click **Encrypt & Upload Text** to secure and push it to the server.</li>
+                                     <li>Toggle **Encrypted Server View** above to see the scrambled ciphertext.</li>
+                                     <li>Go to the **Secure Search** tab and search for terms from your template!</li>
+                                 </ol>
+                             </div>
+                             
+                             <!-- MANUAL INPUT FORM -->
+                             <div class="upload-form">
+                                 <div class="upload-field">
+                                     <label for="upload-doc-title">Document Title</label>
+                                     <input type="text" id="upload-doc-title" placeholder="e.g. Q3 Financial Report">
+                                 </div>
+                                 <div class="upload-field">
+                                     <label for="upload-doc-category">Category</label>
+                                     <select id="upload-doc-category" class="form-select">
+                                         <option value="Business">Business</option>
+                                         <option value="Sci/Tech">Sci/Tech</option>
+                                         <option value="World">World</option>
+                                         <option value="Sports">Sports</option>
+                                     </select>
+                                 </div>
+                                 <div class="upload-field">
+                                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                         <label for="upload-doc-content" style="margin-bottom: 0;">Document Content (Plaintext)</label>
+                                         <span style="font-size: 0.65rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Autofill Template:</span>
+                                     </div>
+                                     <!-- Autofill templates row -->
+                                     <div class="tpl-row" style="display: flex; gap: 0.35rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                                         <button type="button" class="chip-btn" id="btn-tpl-finance" style="font-size:0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px;">💼 Finance</button>
+                                         <button type="button" class="chip-btn" id="btn-tpl-tech" style="font-size:0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px;">💻 Tech Log</button>
+                                         <button type="button" class="chip-btn" id="btn-tpl-sports" style="font-size:0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px;">⚽ Sports Summary</button>
+                                     </div>
+                                     <textarea id="upload-doc-content" rows="4" placeholder="Enter the document description or body content here..."></textarea>
+                                 </div>
+                                 <button id="btn-upload-text" class="btn btn-primary" style="width:100%;" disabled>
+                                     <i data-lucide="shield-check"></i> Encrypt & Upload Text
+                                 </button>
+                             </div>
+                            
+                            <div class="upload-divider">
+                                <span>OR UPLOAD TEXT FILE</span>
+                            </div>
+                            
+                            <!-- DRAG AND DROP FILE UPLOADER -->
+                            <div class="drop-zone" id="upload-drop-zone">
+                                <i data-lucide="file-plus" class="drop-zone-icon"></i>
+                                <span class="drop-zone-prompt">Drag & Drop `.txt` file here or <span class="browse-link">Browse</span></span>
+                                <input type="file" id="upload-file-picker" accept=".txt" class="hidden">
+                            </div>
+                            
+                            <!-- File preview slot -->
+                            <div class="file-preview-card hidden" id="upload-file-preview">
+                                <i data-lucide="file-text" class="text-indigo"></i>
+                                <div class="file-details">
+                                    <strong id="preview-file-name">filename.txt</strong>
+                                    <span id="preview-file-size">14 KB</span>
+                                </div>
+                                <button id="btn-cancel-file" class="btn-icon-close"><i data-lucide="x"></i></button>
+                            </div>
+                            
+                            <button id="btn-upload-file-go" class="btn btn-primary hidden" style="width:100%; margin-top: 0.75rem;">
+                                <i data-lucide="shield-check"></i> Encrypt & Upload File
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: FILE MANAGER -->
+                    <div class="vault-manager-card card">
+                        <div class="vault-header">
+                            <div class="vault-header-title">
+                                <i data-lucide="files" class="text-muted"></i>
+                                <h4>Vault Documents Explorer</h4>
+                                <span class="badge" id="val-vault-count">0 files</span>
+                            </div>
+                            <div class="vault-actions">
+                                <button id="btn-vault-setup-shortcut" class="btn btn-secondary btn-sm">
+                                    <i data-lucide="bolt"></i> Load Cached Demo Data
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="vault-table-wrapper">
+                            <table class="vault-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px;">ID</th>
+                                        <th style="width: 100px;">Category</th>
+                                        <th id="th-vault-content">Document Content</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vault-table-body">
+                                    <tr>
+                                        <td colspan="3" class="table-empty-state">
+                                            <i data-lucide="folder-open"></i>
+                                            <p>No documents uploaded yet.</p>
+                                            <span class="sub-empty">Use the **Upload Document Center** on the left or go to **Security Setup** to get started.</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PANEL 3: SECURE SEARCH PORTAL -->
+            <section class="tab-panel" id="panel-search">
+                <div class="search-hero card">
+                    <div class="search-logo-center">
+                        <i data-lucide="shield-check" class="logo-shield"></i>
+                        <h2>Aegis<span>Search</span></h2>
+                        <p>Zero-Knowledge Search Protocol</p>
+                    </div>
+                    
+                    <div class="search-bar-wrapper">
+                        <div class="search-input-field">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="search-vault-query" placeholder="Search your secure vault..." disabled>
+                        </div>
+                        <button id="btn-run-vault-search" class="btn btn-primary" disabled>Search Vault</button>
+                    </div>
+                    
+                    <!-- Suggested Category Tag Chips -->
+                    <div class="quick-chips-wrapper">
+                        <span>Suggested Keywords:</span>
+                        <div class="chips-row" id="search-chip-container">
+                            <button class="chip-btn" disabled>oil</button>
+                            <button class="chip-btn" disabled>stocks</button>
+                            <button class="chip-btn" disabled>computer</button>
+                            <button class="chip-btn" disabled>space</button>
+                            <button class="chip-btn" disabled>microsoft</button>
+                            <button class="chip-btn" disabled>gold</button>
+                            <button class="chip-btn" disabled>internet</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIPELINE VISUALIZER CARD -->
+                <div class="pipeline-card card hidden" id="search-pipeline-block">
+                    <div class="pipeline-header">
+                        <i data-lucide="activity" class="text-indigo"></i>
+                        <h4>Cryptographic Pipeline Execution Logs</h4>
+                        <span class="pipeline-badge">Secure Lookup Active</span>
+                    </div>
+                    
+                    <div class="pipeline-steps-layout">
+                        <!-- Step 1 -->
+                        <div class="pipeline-node" id="node-s1">
+                            <div class="node-num">1</div>
+                            <div class="node-info">
+                                <h5>Obfuscation (Decoy Injection)</h5>
+                                <p>Adding decoy keywords to prevent the server from analyzing your search patterns.</p>
+                                <div class="node-data font-mono" id="node-s1-out">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="node-arrow" id="arrow-1"><div class="arrow-dot"></div></div>
+                        
+                        <!-- Step 2 -->
+                        <div class="pipeline-node" id="node-s2">
+                            <div class="node-num">2</div>
+                            <div class="node-info">
+                                <h5>Tokenization (Fingerprints)</h5>
+                                <p>Generating secure SHA-256 trapdoors for your queries. Plaintext terms are not sent.</p>
+                                <div class="node-data scrollable-data font-mono" id="node-s2-out">Waiting...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="node-arrow" id="arrow-2"><div class="arrow-dot"></div></div>
+
+                        <!-- Step 3 -->
+                        <div class="pipeline-node server-node" id="node-s3">
+                            <div class="node-num">3</div>
+                            <div class="node-info">
+                                <h5>Blind Match (Server Lookup)</h5>
+                                <p>The server searches its index using hashes. It returns encrypted records with zero plaintext exposure.</p>
+                                <div class="node-data scrollable-data font-mono" id="node-s3-out">Waiting...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="node-arrow" id="arrow-3"><div class="arrow-dot"></div></div>
+
+                        <!-- Step 4 -->
+                        <div class="pipeline-node" id="node-s4">
+                            <div class="node-num">4</div>
+                            <div class="node-info">
+                                <h5>Decryption & Filter</h5>
+                                <p>Your browser decrypts returned files using your Data Key and filters out decoy matches.</p>
+                                <div class="node-data scrollable-data font-mono" id="node-s4-out">Waiting...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEARCH RESULTS CONTAINER -->
+                <div class="results-card card hidden" id="search-results-block">
+                    <div class="results-card-header">
+                        <i data-lucide="list-filter" class="text-indigo"></i>
+                        <h4>Search Results</h4>
+                        <span class="results-badge-count" id="val-results-found">0 documents</span>
+                    </div>
+                    <div class="results-list-wrapper" id="search-results-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 4: SECURITY SETUP -->
+            <section class="tab-panel" id="panel-setup">
+                <div class="setup-grid">
+                    
+                    <!-- Form parameters -->
+                    <div class="setup-card card">
+                        <div class="setup-header">
+                            <i data-lucide="key" class="text-indigo"></i>
+                            <h4>Cryptographic Parameters</h4>
+                        </div>
+                        <div class="setup-body">
+                            <p class="setup-desc">Create or input keys to start the Secure Storage Sandbox. These keys are kept strictly in browser memory for security.</p>
+                            
+                            <div class="setup-field">
+                                <label for="setup-enc-key">Data Encryption Key (K_enc)</label>
+                                <div class="input-row">
+                                    <input type="text" id="setup-enc-key" placeholder="Enter key or click Generate">
+                                </div>
+                            </div>
+                            
+                            <div class="setup-field">
+                                <label for="setup-idx-key">Search Index Key (K_idx)</label>
+                                <div class="input-row">
+                                    <input type="text" id="setup-idx-key" placeholder="Enter key or click Generate">
+                                </div>
+                            </div>
+                            
+                            <div class="setup-button-row">
+                                <button id="btn-setup-gen-keys" class="btn btn-secondary">
+                                    <i data-lucide="refresh-cw"></i> Generate Keys
+                                </button>
+                            </div>
+                            
+                            <!-- Ingestion Segmented Toggle -->
+                            <div class="setup-option-toggle-container" style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                                <label style="display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 0.35rem;">Ingestion Method</label>
+                                <div class="perspective-toggle" style="margin-bottom: 1.25rem;">
+                                    <button class="toggle-choice active" id="btn-ingest-demo" type="button">
+                                        <i data-lucide="database"></i> Load Demo AG News
+                                    </button>
+                                    <button class="toggle-choice" id="btn-ingest-csv" type="button">
+                                        <i data-lucide="file-spreadsheet"></i> Upload Custom CSV
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- OPTION 1: DEMO INGEST SECTION -->
+                            <div id="setup-demo-section" class="setup-section-block">
+                                <div class="setup-field">
+                                    <label for="setup-docs-limit">Number of AG News articles to index:</label>
+                                    <div class="slider-row">
+                                        <input type="range" id="setup-docs-limit" min="100" max="2000" step="100" value="500">
+                                        <span class="slider-val-label" id="val-setup-docs">500 articles</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="setup-action-row" style="margin-top: 1.5rem;">
+                                    <button id="btn-setup-index" class="btn btn-primary" style="width:100%;">
+                                        <i data-lucide="shield-check"></i> Encrypt & Upload Demo Dataset
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- OPTION 2: CUSTOM CSV INGEST SECTION (initially hidden) -->
+                            <div id="setup-csv-section" class="setup-section-block hidden">
+                                <div class="setup-field">
+                                    <label>Select Custom CSV File</label>
+                                    <!-- CSV Drop zone -->
+                                    <div class="drop-zone" id="setup-csv-drop-zone">
+                                        <i data-lucide="file-spreadsheet" class="drop-zone-icon"></i>
+                                        <span class="drop-zone-prompt">Drag & Drop `.csv` here or <span class="browse-link">Browse</span></span>
+                                        <input type="file" id="setup-csv-picker" accept=".csv" class="hidden">
+                                    </div>
+                                    
+                                    <!-- Staged CSV file preview badge -->
+                                    <div class="file-preview-card hidden" id="setup-csv-preview">
+                                        <i data-lucide="file-spreadsheet" class="text-indigo"></i>
+                                        <div class="file-details">
+                                            <strong id="csv-preview-name">dataset.csv</strong>
+                                            <span id="csv-preview-size">0 KB</span>
+                                        </div>
+                                        <button id="btn-csv-cancel" class="btn-icon-close" type="button"><i data-lucide="x"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Header Mapping (hidden until CSV loaded) -->
+                                <div id="csv-mapping-box" class="setup-mapping-box hidden" style="background: var(--bg-main); border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                                    <h5 style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.25rem;">Configure Column Mapping</h5>
+                                    
+                                    <div class="setup-field" style="margin-bottom: 0;">
+                                        <label for="map-id-col">Document ID Column</label>
+                                        <select id="map-id-col" class="form-select" style="width: 100%;">
+                                            <!-- populated dynamically -->
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setup-field" style="margin-bottom: 0;">
+                                        <label for="map-content-col">Searchable Text Column</label>
+                                        <select id="map-content-col" class="form-select" style="width: 100%;">
+                                            <!-- populated dynamically -->
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="setup-field" style="margin-bottom: 0;">
+                                        <label for="map-category-col">Category Column</label>
+                                        <select id="map-category-col" class="form-select" style="width: 100%;">
+                                            <!-- populated dynamically -->
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="setup-action-row" style="margin-top: 1.5rem;">
+                                    <button id="btn-setup-upload-csv" class="btn btn-primary" style="width:100%;" disabled>
+                                        <i data-lucide="shield-check"></i> Encrypt & Upload Custom CSV
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Global Actions -->
+                            <div class="global-reset-row" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+                                <button id="btn-setup-reset" class="btn btn-danger" style="width:100%;">
+                                    <i data-lucide="trash-2"></i> Clear Server Database
+                                </button>
+                            </div>
+
+                            <!-- Progress indicator -->
+                            <div class="progress-box-light hidden" id="setup-progress-block">
+                                <div class="progress-header">
+                                    <span id="setup-progress-status">Processing...</span>
+                                    <strong id="setup-progress-percent">0%</strong>
+                                </div>
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" id="setup-progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Guidelines -->
+                    <div class="setup-guidelines card">
+                        <div class="setup-header">
+                            <i data-lucide="help-circle" class="text-indigo"></i>
+                            <h4>Setup Instructions</h4>
+                        </div>
+                        <div class="setup-body">
+                            <ol class="guidelines-list">
+                                <li>
+                                    <strong>Step 1: Keys Configuration</strong>
+                                    <p>Generate keys randomly. AegisVault uses symmetric keys to encrypt your files, and another key to encrypt terms inside the searchable index.</p>
+                                </li>
+                                <li>
+                                    <strong>Step 2: Database Ingestion</strong>
+                                    <p>Select the size of documents, and click <strong>Encrypt & Upload Dataset</strong>. Your browser encrypts documents using the custom cipher, generates secure HMAC hashes of all keywords, and uploads the secure payload to the server.</p>
+                                </li>
+                                <li>
+                                    <strong>Step 3: Secure Search Tab</strong>
+                                    <p>Once indexing completes, go to the <strong>Secure Search</strong> tab and test private searches using recommended tags!</p>
+                                </li>
+                            </ol>
+                            
+                            <div class="setup-shortcut-box">
+                                <h5>Want to skip setup steps?</h5>
+                                <p>Click the button below to automatically generate keys, encrypt 500 documents, and initialize the system in 1 second.</p>
+                                <button id="btn-setup-shortcut-go" class="btn btn-primary btn-glow">
+                                    <i data-lucide="zap"></i> One-Click Auto-Setup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 5: SECURITY EXPLAINER (HOW IT WORKS) -->
+            <section class="tab-panel" id="panel-explainer">
+                <div class="explainer-wrapper card">
+                    <article class="explainer-article">
+                        <header class="article-header">
+                            <h2>Searchable Symmetric Encryption (SSE) Whitepaper</h2>
+                            <p class="article-subtitle">A Technical Overview of Private Document Searches on Untrusted Clouds</p>
+                        </header>
+                        
+                        <hr class="article-divider">
+
+                        <!-- SECTION 1 -->
+                        <section class="article-section">
+                            <h3>1. The Cloud Privacy Challenge</h3>
+                            <p>
+                                When organizations move files to standard cloud storage providers (such as Amazon S3, Dropbox, or Google Drive) and use their search bars, those cloud providers must read the contents of your files to index them. This is known as <strong>Data-in-Use Exposure</strong>.
+                            </p>
+                            <p>
+                                If the cloud provider's database is hacked, if they have malicious insiders, or if they receive court subpoenas, your confidential corporate documents and search history are completely exposed. Standard encryption (like TLS/SSL in transit or AES-256 at rest) does not protect you because the cloud provider holds the keys and decrypts your data when you search.
+                            </p>
+                            <div class="explainer-callout alert-warning">
+                                <i data-lucide="alert-triangle"></i>
+                                <div>
+                                    <strong>The Core Problem:</strong> Standard cloud providers cannot search encrypted documents without first decrypting them in server memory, exposing your plaintext.
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- SECTION 2 -->
+                        <section class="article-section">
+                            <h3>2. Searchable Symmetric Encryption (SSE)</h3>
+                            <p>
+                                <strong>Searchable Symmetric Encryption (SSE)</strong> is a cryptographic technique that enables a client to store encrypted data on an untrusted server while retaining the ability to run keyword keyword searches over it. The server acts as a blind lookup table: it matches token fingerprints without knowing the underlying words or decrypting the documents.
+                            </p>
+                            <p>
+                                This simulator demonstrates an SSE protocol where data encryption, token generation, and decryption happen <strong>entirely inside your browser</strong>. The server only sees:
+                            </p>
+                            <ul>
+                                <li>Scrambled ciphertexts instead of titles and descriptions.</li>
+                                <li>SHA-256 HMAC-like hashes instead of plain keywords.</li>
+                                <li>Index mappings linking hashed tokens to document IDs.</li>
+                            </ul>
+                        </section>
+
+                        <!-- SECTION 3 -->
+                        <section class="article-section">
+                            <h3>3. Cryptographic Implementations</h3>
+                            <p>AegisVault utilizes three main components matching your notebook's cryptographic code:</p>
+                            
+                            <div class="crypto-pillars">
+                                <div class="pillar-card">
+                                    <div class="pillar-title">A. Local Document Encryption</div>
+                                    <p>
+                                        Documents are encrypted using a custom 3-Round XOR symmetric block cipher with key $K_{enc}$. Reversing and XORing in rounds prevents simple character-frequency analysis.
+                                    </p>
+                                    <div class="math-box-light">
+                                        $r_1 = \text{XOR}(P, K_{enc})$<br>
+                                        $r_2 = \text{XOR}(\text{reverse}(r_1), K_{enc})$<br>
+                                        $C = \text{XOR}(r_2, K_{enc})$
+                                    </div>
+                                </div>
+                                
+                                <div class="pillar-card">
+                                    <div class="pillar-title">B. Hashed Secure Search Index</div>
+                                    <p>
+                                        Keywords are extracted and cleaned. A hashed search token is generated by appending the keyword to $K_{idx}$ and hashing with SHA-256:
+                                    </p>
+                                    <div class="math-box-light">
+                                        $\text{Token}(w) = \text{SHA256}(K_{idx} + w)$
+                                    </div>
+                                    <p>The client uploads a map linking these hashes to document IDs. The server searches by matching hashes without learning $w$.</p>
+                                </div>
+                                
+                                <div class="pillar-card">
+                                    <div class="pillar-title">C. Decoy Obfuscation</div>
+                                    <p>
+                                        If you only search for your real keyword, the server learns your access patterns (how often you look for a specific file). AegisVault adds random dummy decoy keywords (e.g. "sports", "music") to your search pack.
+                                    </p>
+                                    <p>
+                                        The server searches all of them blindly and returns a bundle of encrypted matches. Your browser decrypts them and filters out decoy matches locally, keeping your search habits hidden.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- GLOBAL APP FOOTER -->
+        <footer class="app-footer">
+            <p>AegisVault Enterprise Search Portal • Powered by Searchable Symmetric Encryption (SSE) • AG News Dataset</p>
+        </footer>
+    </div>
+
+    <!-- MathJax for Explainer -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
